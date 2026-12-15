@@ -153,11 +153,13 @@ En mode `multitenant: true`, les credentials MongoDB ne sont plus statiques — 
 # Un secret par tenant — toutes les clés sont libres
 vault kv put kv/rekipe/tenants/client-a \
   uri="mongodb://user:pass@mongo-a:27017" \
-  db_name="client_a"
+  db_name="client_a" \
+  shopping_agent_db_name="client_a_shopping_agent"
 
 vault kv put kv/rekipe/tenants/client-b \
   uri="mongodb://user:pass@mongo-b:27017" \
-  db_name="client_b"
+  db_name="client_b" \
+  shopping_agent_db_name="client_b_shopping_agent"
 ```
 
 ### 2. Configurer `config.yaml`
@@ -173,7 +175,7 @@ tenant:
   vault_addr: http://127.0.0.1:5991
   vault_mount: kv
   vault_path_prefix: rekipe/tenants   # → rekipe/tenants/{tenant_id}
-  tenant_claim: sub                   # claim JWT qui porte le tenant_id
+  tenant_claim: rekipe_tenants        # claim versionné des memberships actifs
 
 cache:
   backend: redis          # redis recommandé en prod pour partager le cache entre workers
@@ -241,7 +243,7 @@ db_name = coords.get("db_name") or self._config.db_name
 | MongoDB | `adapters.mongodb.uri` | `kv/rekipe/sample/mongodb` | Statique (démarrage) |
 | LM | `adapters.lm.api_key` | `kv/rekipe/sample/lm` | Statique (démarrage) |
 | Redis | `cache.redis_url` | `kv/rekipe/sample/redis` | Statique, optionnel |
-| MongoDB multi-tenant | `uri` + `db_name` par tenant | `kv/rekipe/tenants/{tenant_id}` | Par requête |
+| MongoDB multi-tenant | `uri` + `shopping_agent_db_name` par tenant | `kv/rekipe/tenants/{tenant_id}` | Par requête |
 | DuckDB | — | — | Fichier local, pas de secret |
 | Memory | — | — | Pas de secret |
 

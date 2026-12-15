@@ -227,7 +227,7 @@ Choisit le repository actif, configure les connexions et le mode multitenancy.
 ```yaml
 adapters:
   repository: memory    # memory | mongodb | duckdb
-  multitenant: false    # true = URI résolue par requête (vault via JWT)
+  multitenant: true     # coordonnées résolues dans Vault depuis le tenant JWT validé
 
   mongodb:
     uri: mongodb://localhost:27017  # ignoré si multitenant: true

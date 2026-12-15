@@ -4,10 +4,14 @@ from arclith.domain.models.entity import Entity
 
 
 class AgentRun(Entity):
+    tenant_id: str | None = None
+    membership_id: str | None = None
+    user_id: str | None = None
+    request_id: str | None = None
     name: str = Field(
         ...,
         description="Nom de l'ingrédient",
-        examples = ["Ingrédient 1", "Ingrédient 2"],
+        examples=["Ingrédient 1", "Ingrédient 2"],
     )
 
     @field_validator("name", mode="before")
@@ -17,4 +21,3 @@ class AgentRun(Entity):
         if not stripped:
             raise ValueError("AgentRun name cannot be empty")
         return stripped
-
