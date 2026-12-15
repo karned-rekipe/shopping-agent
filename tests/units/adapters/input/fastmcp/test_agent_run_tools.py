@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, patch
 
 from adapters.input.fastmcp.tools import AdminMCP, AgentRunMCP
 from application.services.agent_run_service import AgentRunService
+from domain.models.agent_run import AgentRun
 
 
 @pytest.fixture
@@ -91,6 +92,30 @@ async def test_update_changes_name(client, created_uuid):
     )
     result = await client.call_tool("get_agent_run", {"uuid": created_uuid})
     assert _data(result)["name"] == "Farine T55"
+
+
+async def test_update_preserves_run_traceability(client, repo):
+    existing = await repo.create(
+        AgentRun(
+            name="Liste initiale",
+            tenant_id="tenant-a",
+            membership_id="membership-a",
+            user_id="user-a",
+            request_id="request-a",
+        )
+    )
+
+    await client.call_tool(
+        "update_agent_run", {"uuid": str(existing.uuid), "name": "Liste renommée"}
+    )
+    stored = await repo.read(existing.uuid)
+
+    assert stored is not None
+    assert stored.name == "Liste renommée"
+    assert stored.tenant_id == "tenant-a"
+    assert stored.membership_id == "membership-a"
+    assert stored.user_id == "user-a"
+    assert stored.request_id == "request-a"
 
 
 # --- delete_agent_run ---
