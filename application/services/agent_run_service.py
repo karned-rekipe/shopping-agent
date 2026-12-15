@@ -1,5 +1,7 @@
 from application.use_cases import FindByNameUseCase
 from arclith import BaseService, Logger
+
+from application.security.current_tenant import tenant_trace_fields
 from domain.models.agent_run import AgentRun
 from domain.ports.output.agent_run_repository import AgentRunRepository
 
@@ -10,6 +12,11 @@ class AgentRunService(BaseService[AgentRun]):
         self._agent_run_repo = repository
         self._find_by_name_uc = FindByNameUseCase(repository, logger)
 
+    async def create(self, entity: AgentRun) -> AgentRun:
+        return await super().create(
+            entity.model_copy(update=tenant_trace_fields())
+        )
+
     async def find_by_name(self, name: str) -> list[AgentRun]:
         return await self._find_by_name_uc.execute(name)
 
@@ -18,4 +25,3 @@ class AgentRunService(BaseService[AgentRun]):
         if name:
             return await self._agent_run_repo.find_page_by_name(name, offset, limit)
         return await self._agent_run_repo.find_page(offset, limit)
-

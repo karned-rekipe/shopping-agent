@@ -1,0 +1,22 @@
+{
+  "default": "deny",
+  "rest": [
+    {"method": "POST", "path": "/v1/agent_runs/", "access": "tenant-write", "roles": ["admin", "member"]},
+    {"method": "GET", "path": "/v1/agent_runs/", "access": "tenant-read", "roles": ["admin", "member", "child", "guest"]},
+    {"method": "GET", "path": "/v1/agent_runs/{uuid}", "access": "tenant-read", "roles": ["admin", "member", "child", "guest"]},
+    {"method": "PUT", "path": "/v1/agent_runs/{uuid}", "access": "tenant-write", "roles": ["admin", "member"]},
+    {"method": "PATCH", "path": "/v1/agent_runs/{uuid}", "access": "tenant-write", "roles": ["admin", "member"]},
+    {"method": "DELETE", "path": "/v1/agent_runs/{uuid}", "access": "tenant-write", "roles": ["admin", "member"]},
+    {"method": "POST", "path": "/v1/agent_runs/{uuid}/duplicate", "access": "tenant-write", "roles": ["admin", "member"]},
+    {"method": "DELETE", "path": "/admin/purge", "access": "tenant-admin", "roles": ["admin"]}
+  ],
+  "mcp": [
+    {"tool": "create_agent_run", "scope": "shopping-agent:invoke", "roles": ["admin", "member"]},
+    {"tool": "get_agent_run", "scope": "shopping-agent:invoke", "roles": ["admin", "member", "child", "guest"]},
+    {"tool": "update_agent_run", "scope": "shopping-agent:invoke", "roles": ["admin", "member"]},
+    {"tool": "delete_agent_run", "scope": "shopping-agent:invoke", "roles": ["admin", "member"]},
+    {"tool": "list_agent_runs", "scope": "shopping-agent:invoke", "roles": ["admin", "member", "child", "guest"]},
+    {"tool": "duplicate_agent_run", "scope": "shopping-agent:invoke", "roles": ["admin", "member"]},
+    {"tool": "purge_all", "scope": "shopping-agent:invoke", "roles": ["admin"]}
+  ]
+}

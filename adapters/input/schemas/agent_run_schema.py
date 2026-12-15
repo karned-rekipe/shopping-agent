@@ -8,11 +8,11 @@ class AgentRunCreateSchema(BaseModel):
     name: str = Field(
         ...,
         description="Nom de l'ingrédient.",
-        examples = ["Farine de blé", "Sel fin"],
-        min_length = 1
+        examples=["Farine de blé", "Sel fin"],
+        min_length=1,
     )
 
-    @field_validator("name", mode = "before")
+    @field_validator("name", mode="before")
     @classmethod
     def name_not_empty(cls, v: str) -> str:
         if isinstance(v, str) and not v.strip():
@@ -42,6 +42,6 @@ class AgentRunCreatedSchema(BaseModel):
 class AgentRunSchema(BaseSchema):
     name: str = Field(
         ...,
-        description = "Nom de l'ingrédient.",
-        examples = ["Farine de blé", "Sel fin"],
+        description="Nom de l'ingrédient.",
+        examples=["Farine de blé", "Sel fin"],
     )
